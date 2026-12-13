@@ -1,2 +1,2 @@
-lab3.exe: main.c queue.c queue.h
-	gcc main.c queue.c -o lab3.exe 
+lab3.exe: main.c queue.c queue.h parser.c parser.h
+	gcc main.c queue.c parser.c -o lab3.exe 

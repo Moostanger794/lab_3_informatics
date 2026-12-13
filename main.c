@@ -1,20 +1,26 @@
 #include <stdio.h>
+#include <windows.h>
+#include <errno.h>
+#include <limits.h>
 #include "queue.h"
+#include "parser.h"
 
-int main(){
+int main() {
+    SetConsoleOutputCP(CP_UTF8);
+    SetConsoleCP(CP_UTF8);
     Queue q;
     initQueue(&q);
-    if (q.front == NULL && q.rear == NULL){
-        printf("Queue is empty\n");
-    }
-    enqueue(&q, 8); enqueue(&q, 3); enqueue(&q, 12); enqueue(&q, 1); enqueue(&q, 7);
-    printQueue(&q); printQueue(&q);
+    
 
-    freeQueue(&q);
-    if (q.front == NULL && q.rear == NULL){
-        printf("Queue is empty\n");
+    char input[1024];
+    printf("Введите числа: ");
+    if(fgets(input, sizeof(input), stdin) == NULL){
+        printf("Ошибка при чтении ввода.\n");
+        return 1;
     }
-    enqueue(&q, 25); enqueue(&q, 50);
+
+    parseInput(input, &q);
     printQueue(&q);
+    freeQueue(&q);
     return 0;
 }
