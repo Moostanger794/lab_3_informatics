@@ -4,6 +4,7 @@
 #include <limits.h>
 #include "queue.h"
 #include "parser.h"
+#include "sort.h"
 
 int main() {
     SetConsoleOutputCP(CP_UTF8);
@@ -20,6 +21,10 @@ int main() {
     }
 
     parseInput(input, &q);
+    printf("Очередь до сортировки: ");
+    printQueue(&q);
+    selectionSort(&q);
+    printf("Очередь после сортировки: ");
     printQueue(&q);
     freeQueue(&q);
     return 0;
