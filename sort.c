@@ -91,6 +91,5 @@ void quickSort(Queue *q){
     if (q == NULL || q->front == NULL){
         return;
     }
-
     quickSortRecursive(q->front, q->rear);
 }
