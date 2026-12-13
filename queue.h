@@ -1,0 +1,19 @@
+#ifndef QUEUE_H
+#define QUEUE_H
+
+typedef struct Node {
+    int data;
+    struct Node * next;
+} Node;
+
+typedef struct Queue {
+    Node * front;
+    Node * rear;
+} Queue;
+
+void initQueue(Queue * q);
+void enqueue(Queue *q, int value);
+void printQueue(Queue *q);
+void freeQueue(Queue *q);
+
+#endif
