@@ -3,6 +3,6 @@
 #include "queue.h"
 
 void selectionSort(Queue *q);
-
+void quickSort(Queue *q);
 
 #endif
