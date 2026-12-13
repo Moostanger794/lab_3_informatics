@@ -18,33 +18,40 @@ int main(int argc, char *argv[]) {
         printf("Использование: %s [--file filename]\n", argv[0]);
         return 1;
     }
+    char answer[16];
+    do{
+        Queue q;
+        initQueue(&q);
+        
 
-    Queue q;
-    initQueue(&q);
-    
+        char input[1024];
+        printf("Введите числа: ");
+        if(fgets(input, sizeof(input), stdin) == NULL){
+            printf("Ошибка при чтении ввода.\n");
+            return 1;
+        }
 
-    char input[1024];
-    printf("Введите числа: ");
-    if(fgets(input, sizeof(input), stdin) == NULL){
-        printf("Ошибка при чтении ввода.\n");
-        return 1;
-    }
-
-    parseInput(input, &q);
-    FILE *file = fopen("result.txt", "w");
-    if (file == NULL) {
-        printf("Не удалось открыть файл для записи.\n");
+        parseInput(input, &q);
+        FILE *file = fopen("result.txt", "w");
+        if (file == NULL) {
+            printf("Не удалось открыть файл для записи.\n");
+            freeQueue(&q);
+            return 1;
+        }
+        writeQueue(file, &q);
+        printf("Очередь до сортировки: ");
+        printQueue(&q);
+        selectionSort(&q);
+        writeQueue(file, &q);
+        fclose(file);
+        printf("Очередь после сортировки: ");
+        printQueue(&q);
         freeQueue(&q);
-        return 1;
-    }
-    writeQueue(file, &q);
-    printf("Очередь до сортировки: ");
-    printQueue(&q);
-    selectionSort(&q);
-    writeQueue(file, &q);
-    fclose(file);
-    printf("Очередь после сортировки: ");
-    printQueue(&q);
-    freeQueue(&q);
+        printf("Хотите продолжить? (+/-): ");
+        if (fgets(answer, sizeof(answer), stdin) == NULL) {
+            break;
+        }
+        
+    } while(answer[0] == '+');
     return 0;
 }
