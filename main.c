@@ -1,13 +1,24 @@
 #include <stdio.h>
+#include <string.h>
 #include <windows.h>
 #include "queue.h"
 #include "parser.h"
 #include "sort.h"
 #include "file.h"
 
-int main() {
+int main(int argc, char *argv[]) {
     SetConsoleOutputCP(CP_UTF8);
     SetConsoleCP(CP_UTF8);
+
+    if (argc == 3 && strcmp(argv[1], "--file") == 0){
+        printf("Чтение из файла: %s\n", argv[2]);
+        return readFile(argv[2]);
+    }
+    if (argc != 1) {
+        printf("Использование: %s [--file filename]\n", argv[0]);
+        return 1;
+    }
+
     Queue q;
     initQueue(&q);
     
