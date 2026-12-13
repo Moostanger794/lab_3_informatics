@@ -3,6 +3,7 @@
 #include "queue.h"
 #include "parser.h"
 #include "sort.h"
+#include "file.h"
 
 int main() {
     SetConsoleOutputCP(CP_UTF8);
@@ -19,9 +20,18 @@ int main() {
     }
 
     parseInput(input, &q);
+    FILE *file = fopen("result.txt", "w");
+    if (file == NULL) {
+        printf("Не удалось открыть файл для записи.\n");
+        freeQueue(&q);
+        return 1;
+    }
+    writeQueue(file, &q);
     printf("Очередь до сортировки: ");
     printQueue(&q);
     selectionSort(&q);
+    writeQueue(file, &q);
+    fclose(file);
     printf("Очередь после сортировки: ");
     printQueue(&q);
     freeQueue(&q);
