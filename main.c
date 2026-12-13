@@ -1,7 +1,5 @@
 #include <stdio.h>
 #include <windows.h>
-#include <errno.h>
-#include <limits.h>
 #include "queue.h"
 #include "parser.h"
 #include "sort.h"
