@@ -2,6 +2,6 @@
 #define PARSER_H
 #include "queue.h"
 
-void parseInput(char *input, Queue *q);
+int parseInput(char *input, Queue *q);
 
 #endif

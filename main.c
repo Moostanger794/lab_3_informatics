@@ -15,7 +15,17 @@ int main(int argc, char *argv[]) {
 
     if (argc == 3 && strcmp(argv[1], "--file") == 0){
         printf("Чтение из файла: %s\n", argv[2]);
-        return readFile(argv[2]);
+        FILE *file = openFile(argv[2]);
+        if (file == NULL) {
+            printf("Не удалось открыть файл: %s\n", argv[2]);
+            return 1;
+        }
+        char buffer[1024];
+        while(fgets(buffer, sizeof(buffer), file) != NULL){
+            printf("%s", buffer);
+        }
+        fclose(file);
+        return 0;
     }
     if (argc != 1) {
         printf("Использование: %s [--file filename]\n", argv[0]);
@@ -34,7 +44,10 @@ int main(int argc, char *argv[]) {
             return 1;
         }
 
-        parseInput(input, &q);
+        int errors = parseInput(input, &q);
+        if (errors > 0){
+            printf("Количество ошибок при вводе: %d\n", errors);
+        }
         FILE *file = fopen("result.txt", "w");
         if (file == NULL) {
             printf("Не удалось открыть файл для записи.\n");
