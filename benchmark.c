@@ -5,6 +5,12 @@
 
 int main(){
     int repeat = 20;
+    FILE *results = fopen("results.csv", "w");
+    if (results == NULL){
+        return 1;
+    }
+    fprintf(results, "Количество элементов;Прямой выбор;Быстрая сортировка\n");
+
     for (int i = 1000; i <= 10000; i+=1000){
         char filename[20];
         sprintf(filename, "test_%d.txt", i);
@@ -47,8 +53,9 @@ int main(){
         }
         double averageQuickTime = totalTime / repeat;
 
-        printf("Размер: %d, Время сортировки выбором: %.6f секунд, Время быстрой сортировки: %.6f секунд\n", i, selectionTime, averageQuickTime);
+        fprintf(results, "%d;%.6f;%.6f\n", i, selectionTime, averageQuickTime);
 
         freeQueue(&q1);
     }
+    fclose(results);
 }
