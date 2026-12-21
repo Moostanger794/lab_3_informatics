@@ -15,7 +15,9 @@ int parseInput(char *input, Queue *q, int *count){
         if(*end != '\0' || errno == ERANGE || value < INT_MIN || value > INT_MAX){
             errors++;
         } else {
-            push_back(q, (int)value);
+            if (!push_back(q, (int)value)){
+                return -1;
+            }
             (*count)++;
         }
         token = strtok(NULL, " \n\t");

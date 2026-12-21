@@ -2,7 +2,7 @@
 #define SORT_H
 #include "queue.h"
 
-void selectionSort(Queue *q);
-void quickSort(Queue *q);
+int selectionSort(Queue *q);
+int quickSort(Queue *q);
 
 #endif

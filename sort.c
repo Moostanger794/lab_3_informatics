@@ -2,7 +2,7 @@
 #include <stddef.h>
 
 
-void selectionSort(Queue *q){
+int selectionSort(Queue *q){
     Queue temp, sorted;
     initQueue(&temp);
     initQueue(&sorted);
@@ -10,51 +10,118 @@ void selectionSort(Queue *q){
     while (pop_front(q, &min)){
         while (pop_front(q, &value)){
             if (value < min){
-                push_back(&temp, min);
+                if(!push_back(&temp, min)){
+                    freeQueue(&temp);
+                    freeQueue(&sorted);
+                    return 0; // не удалось выделить память
+                }
                 min = value;
             } else {
-                push_back(&temp, value);
+                if(!push_back(&temp, value)){
+                    freeQueue(&temp);
+                    freeQueue(&sorted);
+                    return 0; // не удалось выделить память
+                }
             }
         }
-        push_back(&sorted, min);
+        if(!push_back(&sorted, min)){
+            freeQueue(&temp);
+            freeQueue(&sorted);
+            return 0; // не удалось выделить память
+        }
         while (pop_front(&temp, &value)){
-            push_back(q, value);
+            if (!push_back(q, value)){
+                freeQueue(&temp);
+                freeQueue(&sorted);
+                return 0; // не удалось выделить память
+            }
         }
     }
     while (pop_front(&sorted, &value)){
-        push_back(q, value);
+        if (!push_back(q, value)){
+            freeQueue(&temp);
+            freeQueue(&sorted);
+            return 0; // не удалось выделить память
+        }
     }
+    return 1; // сортировка выполнена успешно
 }
 
-void quickSort(Queue *q){
+int quickSort(Queue *q){
     Queue less, equal, greater;
     initQueue(&less);
     initQueue(&equal);
     initQueue(&greater);
     int pivot, value;
     if (!pop_front(q, &pivot)){
-        return;
+        return 1;
     }
 
-    push_back(&equal, pivot);
+    if (!push_back(&equal, pivot)){
+        freeQueue(&less);
+        freeQueue(&equal);
+        freeQueue(&greater);
+        return 0; // не удалось выделить память
+    }
     while (pop_front(q, &value)){
         if (value < pivot){
-            push_back(&less, value);
+            if (!push_back(&less, value)){
+                freeQueue(&less);
+                freeQueue(&equal);
+                freeQueue(&greater);
+                return 0; // не удалось выделить память
+            }
         } else if (value == pivot){
-            push_back(&equal, value);
+            if (!push_back(&equal, value)){
+                freeQueue(&less);
+                freeQueue(&equal);
+                freeQueue(&greater);
+                return 0; // не удалось выделить память
+            }
         } else {
-            push_back(&greater, value);
+            if (!push_back(&greater, value)){
+                freeQueue(&less);
+                freeQueue(&equal);
+                freeQueue(&greater);
+                return 0; // не удалось выделить память
+            }
         }
     }
-    quickSort(&less);
-    quickSort(&greater);
+    if (!quickSort(&less)){
+        freeQueue(&less);
+        freeQueue(&equal);
+        freeQueue(&greater);
+        return 0;
+    }
+    if (!quickSort(&greater)){
+        freeQueue(&less);
+        freeQueue(&equal);
+        freeQueue(&greater);
+        return 0;
+    }
     while (pop_front(&less, &value)){
-        push_back(q, value);
+        if (!push_back(q, value)){
+            freeQueue(&less);
+            freeQueue(&equal);
+            freeQueue(&greater);
+            return 0; // не удалось выделить память
+        }
     }
     while (pop_front(&equal, &value)){
-        push_back(q, value);
+        if (!push_back(q, value)){
+            freeQueue(&less);
+            freeQueue(&equal);
+            freeQueue(&greater);
+            return 0; // не удалось выделить память
+        }
     }
     while (pop_front(&greater, &value)){
-        push_back(q, value);
+        if (!push_back(q, value)){
+            freeQueue(&less);
+            freeQueue(&equal);
+            freeQueue(&greater);
+            return 0; // не удалось выделить память
+        }
     }
+    return 1; // сортировка выполнена успешно
 }

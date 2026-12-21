@@ -8,20 +8,21 @@ void initQueue(Queue * q) {
     q->rear = NULL;
 }
 
-void push_back(Queue *q, int value){
+int push_back(Queue *q, int value){
     Node * newNode = malloc(sizeof(Node));
     if (newNode == NULL) {
-        return;
+        return 0; // не удалось выделить память
     }
     newNode->data = value;
     newNode->next = NULL;
     if (q->rear == NULL){
         q->front = newNode;
         q->rear = newNode;
-        return;
+        return 1;
     }
     q->rear->next = newNode;
     q->rear = newNode;   
+    return 1;
 }
 
 int pop_front(Queue *q, int *value){

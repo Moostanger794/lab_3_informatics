@@ -16,6 +16,7 @@ int main(){
         sprintf(filename, "test_%d.txt", i);
         FILE *file = fopen(filename, "r");
         if (file == NULL){
+            fclose(results);
             return 1;
         }
         Queue q1, q2;
@@ -23,11 +24,22 @@ int main(){
         initQueue(&q2);
         int value;
         while (fscanf(file, "%d", &value) == 1){
-            push_back(&q1, value);
+            if (!push_back(&q1, value)){
+                printf("Ошибка выделения памяти\n");
+                freeQueue(&q1);
+                fclose(file);
+                fclose(results);
+                return 1;
+            }
         }
         fclose(file);
         clock_t start = clock();
-        selectionSort(&q1);
+        if (!selectionSort(&q1)){
+            printf("Ошибка выделения памяти при сортировке\n");
+            freeQueue(&q1);
+            fclose(results);
+            return 1;
+        }
         clock_t end = clock();
         double selectionTime = (double)(end - start) / CLOCKS_PER_SEC;
 
@@ -36,16 +48,31 @@ int main(){
             file = fopen(filename, "r");
             initQueue(&q2);
             if (file == NULL){
+                freeQueue(&q1);
+                fclose(results);
                 return 1;
             }
             while (fscanf(file, "%d", &value) == 1){
-                push_back(&q2, value);
+                if(!push_back(&q2, value)){
+                    printf("Ошибка выделения памяти\n");
+                    freeQueue(&q2);
+                    freeQueue(&q1);
+                    fclose(file);
+                    fclose(results);
+                    return 1;
+                }
             }
             fclose(file);
 
                 
             start = clock();
-            quickSort(&q2);
+            if(!quickSort(&q2)){
+                printf("Ошибка выделения памяти при сортировке\n");
+                freeQueue(&q2);
+                freeQueue(&q1);
+                fclose(results);
+                return 1;
+            }
             end = clock();
             totalTime += (double)(end - start) / CLOCKS_PER_SEC;
 

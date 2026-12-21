@@ -54,6 +54,11 @@ int main(int argc, char *argv[]) {
 
         int count;
         int errors = parseInput(input, &q, &count);
+        if (errors == -1){
+            printf("Ошибка выделения памяти\n");
+            freeQueue(&q);
+            return 1;
+        }
         if (errors > 0){
             printf("Количество ошибок при вводе: %d\n", errors);
         }
@@ -76,14 +81,31 @@ int main(int argc, char *argv[]) {
         while (pop_front(&q, &value)) {
             fprintf(file, "%d ", value);
             printf("%d ", value);
-            push_back(&temp, value);
+            if (!push_back(&temp, value)){
+                printf("Ошибка выделения памяти\n");
+                freeQueue(&q);
+                freeQueue(&temp);
+                fclose(file);
+                return 1;
+            }
         }
         printf("\n");
         fprintf(file, "\n");
         while (pop_front(&temp, &value)) {
-            push_back(&q, value);
+            if (!push_back(&q, value)){
+                printf("Ошибка выделения памяти\n");
+                freeQueue(&q);
+                freeQueue(&temp);
+                fclose(file);
+                return 1;
+            }
         }
-        selectionSort(&q);
+        if(!selectionSort(&q)){
+            printf("Ошибка выделения памяти при сортировке\n");
+            freeQueue(&q);
+            fclose(file);
+            return 1;
+        }
         printf("Очередь после сортировки: ");
         while (pop_front(&q, &value)) {
             printf("%d ", value);
