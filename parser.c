@@ -4,7 +4,8 @@
 #include <limits.h>
 #include "parser.h"
 
-int parseInput(char *input, Queue *q){
+int parseInput(char *input, Queue *q, int *count){
+    *count = 0;
     int errors = 0;
     char *token = strtok(input, " \n\t");
     while(token != NULL){
@@ -15,6 +16,7 @@ int parseInput(char *input, Queue *q){
             errors++;
         } else {
             push_back(q, (int)value);
+            (*count)++;
         }
         token = strtok(NULL, " \n\t");
     }

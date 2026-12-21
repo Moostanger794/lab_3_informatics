@@ -44,9 +44,23 @@ int main(int argc, char *argv[]) {
             return 1;
         }
 
-        int errors = parseInput(input, &q);
+        if (strchr(input, '\n') == NULL && !feof(stdin)){
+            printf("Слишком длинная строка ввода\n");
+            int c;
+            while ((c = getchar()) != '\n' && c != EOF);
+            answer[0] = '+';
+            continue;
+        }
+
+        int count;
+        int errors = parseInput(input, &q, &count);
         if (errors > 0){
             printf("Количество ошибок при вводе: %d\n", errors);
+        }
+        if (count == 0){
+            printf("Нет корректных чисел для сортировки.\n");
+            answer[0] = '+';
+            continue;
         }
         FILE *file = fopen("result.txt", "w");
         if (file == NULL) {
