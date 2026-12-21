@@ -38,15 +38,6 @@ int pop_front(Queue *q, int *value){
     return 1;
 }
 
-void printQueue(Queue *q){
-    Node * current = q->front;
-    while (current != NULL){
-        printf("%d ", current->data);
-        current = current->next;
-    }
-    printf("\n");
-}
-
 void freeQueue(Queue *q){
     int temp;
     while (pop_front(q, &temp));

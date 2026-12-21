@@ -6,6 +6,9 @@
 #include "sort.h"
 #include "file.h"
 
+
+
+
 int main(int argc, char *argv[]) {
     SetConsoleOutputCP(CP_UTF8);
     SetConsoleCP(CP_UTF8);
@@ -38,15 +41,30 @@ int main(int argc, char *argv[]) {
             freeQueue(&q);
             return 1;
         }
-        writeQueue(file, &q);
+        
         printf("Очередь до сортировки: ");
-        printQueue(&q);
+        Queue temp;
+        initQueue(&temp);
+        int value;
+        while (pop_front(&q, &value)) {
+            fprintf(file, "%d ", value);
+            printf("%d ", value);
+            push_back(&temp, value);
+        }
+        printf("\n");
+        fprintf(file, "\n");
+        while (pop_front(&temp, &value)) {
+            push_back(&q, value);
+        }
         selectionSort(&q);
-        writeQueue(file, &q);
-        fclose(file);
         printf("Очередь после сортировки: ");
-        printQueue(&q);
-        freeQueue(&q);
+        while (pop_front(&q, &value)) {
+            printf("%d ", value);
+            fprintf(file, "%d ", value);
+        }
+        printf("\n");
+        fprintf(file, "\n");
+        fclose(file);
         printf("Хотите продолжить? (+/-): ");
         if (fgets(answer, sizeof(answer), stdin) == NULL) {
             break;

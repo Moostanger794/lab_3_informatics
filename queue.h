@@ -15,7 +15,6 @@ typedef struct Queue {
 void initQueue(Queue * q);
 void push_back(Queue *q, int value);
 int pop_front(Queue *q, int *value);
-void printQueue(Queue *q);
 void freeQueue(Queue *q);
 
 
