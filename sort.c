@@ -1,14 +1,6 @@
 #include "sort.h"
 #include <stddef.h>
 
-static void swap(Node *a, Node *b){
-    if (a == NULL || b == NULL){
-        return;
-    }
-    int temp = a->data;
-    a->data = b->data;
-    b->data = temp;
-}
 
 void selectionSort(Queue *q){
     Queue temp, sorted;
@@ -34,68 +26,35 @@ void selectionSort(Queue *q){
     }
 }
 
-static Node *getPrevious(Node *start, Node *target){
-    if (target == NULL){
-        return NULL;
-    }
-    Node *current = start;
-    while (current != NULL){
-        if (current->next == target){
-            return current;
-        }
-        current = current->next;
-        
-    }
-    return NULL;
-}
-
-static Node *getMiddle(Node *start, Node *end){
-    if (start == NULL || end == NULL){
-        return NULL;
-    }
-    Node *slow = start;
-    Node *fast = start;
-    while (fast != end && fast->next != end){
-        slow = slow->next;
-        fast = fast->next->next;
-    }
-    return slow;
-}
-
-static Node *partition(Node *start, Node *end){
-    int pivot = getMiddle(start, end)->data;
-    Node *left = start; 
-    Node *right = end;
-    while(1){
-        while (left->data < pivot){
-            left = left->next;
-        }
-        while (right->data > pivot){
-            right = getPrevious(start, right);
-        }
-
-        if(left == right || right->next == left){
-            return right;
-        } else {
-            swap(left, right);
-            left = left->next;
-            right = getPrevious(start, right);
-        }
-    }
-}
-
-static void quickSortRecursive(Node *start, Node *end){
-    if (start == NULL || end == NULL || start == end){
-        return;
-    }
-    Node *pivot = partition(start, end);
-    quickSortRecursive(start, pivot);
-    quickSortRecursive(pivot->next, end);
-}
-
 void quickSort(Queue *q){
-    if (q == NULL || q->front == NULL){
+    Queue less, equal, greater;
+    initQueue(&less);
+    initQueue(&equal);
+    initQueue(&greater);
+    int pivot, value;
+    if (!pop_front(q, &pivot)){
         return;
     }
-    quickSortRecursive(q->front, q->rear);
+
+    push_back(&equal, pivot);
+    while (pop_front(q, &value)){
+        if (value < pivot){
+            push_back(&less, value);
+        } else if (value == pivot){
+            push_back(&equal, value);
+        } else {
+            push_back(&greater, value);
+        }
+    }
+    quickSort(&less);
+    quickSort(&greater);
+    while (pop_front(&less, &value)){
+        push_back(q, value);
+    }
+    while (pop_front(&equal, &value)){
+        push_back(q, value);
+    }
+    while (pop_front(&greater, &value)){
+        push_back(q, value);
+    }
 }
