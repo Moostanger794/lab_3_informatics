@@ -4,6 +4,7 @@
 #include "sort.h"
 
 int main(){
+    int repeat = 20;
     for (int i = 1000; i <= 10000; i+=1000){
         char filename[20];
         sprintf(filename, "test_%d.txt", i);
@@ -17,7 +18,6 @@ int main(){
         int value;
         while (fscanf(file, "%d", &value) == 1){
             push_back(&q1, value);
-            push_back(&q2, value);
         }
         fclose(file);
         clock_t start = clock();
@@ -25,14 +25,30 @@ int main(){
         clock_t end = clock();
         double selectionTime = (double)(end - start) / CLOCKS_PER_SEC;
 
-        start = clock();
-        quickSort(&q2);
-        end = clock();
-        double quickTime = (double)(end - start) / CLOCKS_PER_SEC;
+        double totalTime = 0;
+        for (int k = 0; k < repeat; ++k){
+            file = fopen(filename, "r");
+            initQueue(&q2);
+            if (file == NULL){
+                return 1;
+            }
+            while (fscanf(file, "%d", &value) == 1){
+                push_back(&q2, value);
+            }
+            fclose(file);
 
-        printf("Размер: %d, Время сортировки выбором: %.6f секунд, Время быстрой сортировки: %.6f секунд\n", i, selectionTime, quickTime);
+                
+            start = clock();
+            quickSort(&q2);
+            end = clock();
+            totalTime += (double)(end - start) / CLOCKS_PER_SEC;
+
+            freeQueue(&q2);
+        }
+        double averageQuickTime = totalTime / repeat;
+
+        printf("Размер: %d, Время сортировки выбором: %.6f секунд, Время быстрой сортировки: %.6f секунд\n", i, selectionTime, averageQuickTime);
 
         freeQueue(&q1);
-        freeQueue(&q2);
     }
 }
