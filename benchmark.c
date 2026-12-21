@@ -3,19 +3,19 @@
 #include "queue.h"
 #include "sort.h"
 
-int main(){
+int main() {
     int repeat = 20;
     FILE *results = fopen("results.csv", "w");
-    if (results == NULL){
+    if (results == NULL) {
         return 1;
     }
     fprintf(results, "Количество элементов;Прямой выбор;Быстрая сортировка\n");
 
-    for (int i = 1000; i <= 10000; i+=1000){
+    for (int i = 1000; i <= 10000; i += 1000) {
         char filename[20];
         sprintf(filename, "test_%d.txt", i);
         FILE *file = fopen(filename, "r");
-        if (file == NULL){
+        if (file == NULL) {
             fclose(results);
             return 1;
         }
@@ -23,8 +23,8 @@ int main(){
         initQueue(&q1);
         initQueue(&q2);
         int value;
-        while (fscanf(file, "%d", &value) == 1){
-            if (!push_back(&q1, value)){
+        while (fscanf(file, "%d", &value) == 1) {
+            if (!push_back(&q1, value)) {
                 printf("Ошибка выделения памяти\n");
                 freeQueue(&q1);
                 fclose(file);
@@ -34,7 +34,7 @@ int main(){
         }
         fclose(file);
         clock_t start = clock();
-        if (!selectionSort(&q1)){
+        if (!selectionSort(&q1)) {
             printf("Ошибка выделения памяти при сортировке\n");
             freeQueue(&q1);
             fclose(results);
@@ -44,16 +44,16 @@ int main(){
         double selectionTime = (double)(end - start) / CLOCKS_PER_SEC;
 
         double totalTime = 0;
-        for (int k = 0; k < repeat; ++k){
+        for (int k = 0; k < repeat; ++k) {
             file = fopen(filename, "r");
             initQueue(&q2);
-            if (file == NULL){
+            if (file == NULL) {
                 freeQueue(&q1);
                 fclose(results);
                 return 1;
             }
-            while (fscanf(file, "%d", &value) == 1){
-                if(!push_back(&q2, value)){
+            while (fscanf(file, "%d", &value) == 1) {
+                if (!push_back(&q2, value)) {
                     printf("Ошибка выделения памяти\n");
                     freeQueue(&q2);
                     freeQueue(&q1);
@@ -64,9 +64,8 @@ int main(){
             }
             fclose(file);
 
-                
             start = clock();
-            if(!quickSort(&q2)){
+            if (!quickSort(&q2)) {
                 printf("Ошибка выделения памяти при сортировке\n");
                 freeQueue(&q2);
                 freeQueue(&q1);

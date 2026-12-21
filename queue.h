@@ -3,19 +3,17 @@
 
 typedef struct Node {
     int data;
-    struct Node * next;
+    struct Node *next;
 } Node;
 
 typedef struct Queue {
-    Node * front;
-    Node * rear;
+    Node *front;
+    Node *rear;
 } Queue;
 
-
-void initQueue(Queue * q);
+void initQueue(Queue *q);
 int push_back(Queue *q, int value);
 int pop_front(Queue *q, int *value);
 void freeQueue(Queue *q);
-
 
 #endif
