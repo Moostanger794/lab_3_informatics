@@ -11,9 +11,12 @@ typedef struct Queue {
     Node * rear;
 } Queue;
 
+
 void initQueue(Queue * q);
-void enqueue(Queue *q, int value);
+void push_back(Queue *q, int value);
+int pop_front(Queue *q, int *value);
 void printQueue(Queue *q);
 void freeQueue(Queue *q);
+
 
 #endif

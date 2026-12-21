@@ -12,7 +12,7 @@ void parseInput(char *input, Queue *q){
         if(*end != '\0' || errno == ERANGE || value < INT_MIN || value > INT_MAX){
             printf("Ошибка: '%s' не является допустимым числом.\n", token);
         } else {
-            enqueue(q, (int)value);
+            push_back(q, (int)value);
         }
         token = strtok(NULL, " \n\t");
     }

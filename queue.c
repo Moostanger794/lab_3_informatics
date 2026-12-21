@@ -8,7 +8,7 @@ void initQueue(Queue * q) {
     q->rear = NULL;
 }
 
-void enqueue(Queue *q, int value){
+void push_back(Queue *q, int value){
     Node * newNode = malloc(sizeof(Node));
     if (newNode == NULL) {
         return;
@@ -24,6 +24,20 @@ void enqueue(Queue *q, int value){
     q->rear = newNode;   
 }
 
+int pop_front(Queue *q, int *value){
+    if (q == NULL || q->front == NULL){
+        return 0;
+    }
+    Node *temp = q->front;
+    *value = temp->data;
+    q->front = q->front->next;
+    if (q->front == NULL){
+        q->rear = NULL;
+    }
+    free(temp);
+    return 1;
+}
+
 void printQueue(Queue *q){
     Node * current = q->front;
     while (current != NULL){
@@ -34,15 +48,6 @@ void printQueue(Queue *q){
 }
 
 void freeQueue(Queue *q){
-    if (q == NULL) {
-        return;
-    }
-    Node *temp = q->front;
-    while (temp != NULL) {
-        Node *nextNode = temp->next;
-        free(temp);
-        temp = nextNode;
-    }
-    q->front = NULL;
-    q->rear = NULL;
+    int temp;
+    while (pop_front(q, &temp));
 }
