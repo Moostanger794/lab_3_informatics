@@ -11,20 +11,26 @@ static void swap(Node *a, Node *b){
 }
 
 void selectionSort(Queue *q){
-    Node *current = q->front;
-    while (current != NULL && current->next != NULL){
-        Node *min = current;
-        Node *search = current->next;
-        while (search != NULL){
-            if (search->data < min->data){
-                min = search;    
+    Queue temp, sorted;
+    initQueue(&temp);
+    initQueue(&sorted);
+    int min, value;
+    while (pop_front(q, &min)){
+        while (pop_front(q, &value)){
+            if (value < min){
+                push_back(&temp, min);
+                min = value;
+            } else {
+                push_back(&temp, value);
             }
-            search = search->next;
         }
-        if (min != current){
-            swap(current, min);
-        } 
-        current = current->next;
+        push_back(&sorted, min);
+        while (pop_front(&temp, &value)){
+            push_back(q, value);
+        }
+    }
+    while (pop_front(&sorted, &value)){
+        push_back(q, value);
     }
 }
 
