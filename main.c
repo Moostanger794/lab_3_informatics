@@ -24,6 +24,13 @@ int main(int argc, char *argv[]) {
         fclose(file);
         return 0;
     }
+    if (argc == 2 && strcmp(argv[1], "--help") == 0){
+        printf("Программа сортировки целых чисел\n");
+        printf("Запуск: lab3.exe\n");
+        printf("Чтение файла: lab3.exe --file filename\n");
+        printf("Справка: lab3.exe --help");
+        return 0;
+    }
     if (argc != 1) {
         printf("Использование: %s [--file filename]\n", argv[0]);
         return 1;

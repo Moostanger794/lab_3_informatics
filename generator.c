@@ -1,10 +1,13 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <time.h>
+#include <windows.h>
 
 int main() {
+    SetConsoleOutputCP(CP_UTF8);
+    SetConsoleCP(CP_UTF8);
     srand(time(NULL));
-    for (int i = 1000; i <= 10000; i += 1000) {
+    for (int i = 1; i <= 1200; i++) {
         char filename[20];
         sprintf(filename, "test_%d.txt", i);
         FILE *file = fopen(filename, "w");

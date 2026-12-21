@@ -1,9 +1,12 @@
 #include <stdio.h>
 #include <time.h>
+#include <windows.h>
 #include "queue.h"
 #include "sort.h"
 
 int main() {
+    SetConsoleOutputCP(CP_UTF8);
+    SetConsoleCP(CP_UTF8);
     int repeat = 20;
     FILE *results = fopen("results.csv", "w");
     if (results == NULL) {
@@ -11,7 +14,8 @@ int main() {
     }
     fprintf(results, "Количество элементов;Прямой выбор;Быстрая сортировка\n");
 
-    for (int i = 1000; i <= 10000; i += 1000) {
+
+    for (int i = 1; i <= 1200; i++) {
         char filename[20];
         sprintf(filename, "test_%d.txt", i);
         FILE *file = fopen(filename, "r");
