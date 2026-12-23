@@ -10,11 +10,25 @@ int main(int argc, char *argv[]) {
     SetConsoleOutputCP(CP_UTF8);
     SetConsoleCP(CP_UTF8);
 
-    if (argc == 3 && strcmp(argv[1], "--file") == 0) {
-        printf("Чтение из файла: %s\n", argv[2]);
-        FILE *file = openFile(argv[2]);
+    char *filename = NULL;
+    for (int i = 1; i < argc; i++) {
+        if (strcmp(argv[i], "--file") == 0) {
+            if (i + 1 == argc || filename != NULL) {
+                printf("Использование: %s [--file filename]\n", argv[0]);
+                return 1;
+            }
+            filename = argv[++i];
+        } else if (argv[i][0] != '-') {
+            printf("Использование: %s [--file filename]\n", argv[0]);
+            return 1;
+        }
+    }
+
+    if (filename != NULL) {
+        printf("Чтение из файла: %s\n", filename);
+        FILE *file = openFile(filename);
         if (file == NULL) {
-            printf("Не удалось открыть файл: %s\n", argv[2]);
+            printf("Не удалось открыть файл: %s\n", filename);
             return 1;
         }
         char buffer[1024];
@@ -24,17 +38,7 @@ int main(int argc, char *argv[]) {
         fclose(file);
         return 0;
     }
-    if (argc == 2 && strcmp(argv[1], "--help") == 0){
-        printf("Программа сортировки целых чисел\n");
-        printf("Запуск: lab3.exe\n");
-        printf("Чтение файла: lab3.exe --file filename\n");
-        printf("Справка: lab3.exe --help");
-        return 0;
-    }
-    if (argc != 1) {
-        printf("Использование: %s [--file filename]\n", argv[0]);
-        return 1;
-    }
+
     char answer[16];
     do {
         Queue q;
@@ -117,6 +121,9 @@ int main(int argc, char *argv[]) {
         printf("\n");
         fprintf(file, "\n");
         fclose(file);
+        if (argc > 1) {
+            break;
+        }
         printf("Хотите продолжить? (+/-): ");
         if (fgets(answer, sizeof(answer), stdin) == NULL) {
             break;
